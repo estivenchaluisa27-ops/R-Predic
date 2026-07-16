@@ -146,6 +146,11 @@ server <- function(input, output, session) {
     # ── 2b. Limitar monto al rango del training (evita overflow en sigmoid) ──
     input_df$transaction_amount <- min(input_df$transaction_amount, 15000)
 
+    # ── 2c. Log-transform consistente con el preprocesamiento de entrenamiento ──
+    if (exists("log_aplicado") && isTRUE(log_aplicado)) {
+      input_df$transaction_amount <- log1p(input_df$transaction_amount)
+    }
+
     # ── 3. Convertir categoricas a factor ──
     for (col in categoricas) {
       input_df[[col]] <- factor(input_df[[col]],

@@ -49,6 +49,21 @@ cat("Features creadas:\n")
 cat("  risk_chargeback_int = customer_risk_score * previous_chargebacks\n")
 cat("  is_high_risk_hour = 1 si hour en {0,1,2,3,4,23}\n\n")
 
+# ── 6b. LOG-TRANSFORM transaction_amount ──
+# Justificacion: media (730) >> mediana (484), max 15000. Sesgo fuerte.
+# log1p comprime la cola larga sin perder los outliers como senal.
+df$transaction_amount <- log1p(df$transaction_amount)
+log_aplicado <- TRUE
+cat("log1p aplicado a transaction_amount\n")
+cat(sprintf("  Antes: media=%.2f, mediana=%.2f, max=%.0f\n",
+            mean(exp(df$transaction_amount) - 1),
+            median(exp(df$transaction_amount) - 1),
+            max(exp(df$transaction_amount) - 1)))
+cat(sprintf("  Despues: media=%.4f, mediana=%.4f, max=%.4f\n\n",
+            mean(df$transaction_amount),
+            median(df$transaction_amount),
+            max(df$transaction_amount)))
+
 # ── 7. GUARDAR ORIGINALES PARA ANALISIS POST-ENTRENAMIENTO ──
 original_chargebacks <- df$previous_chargebacks
 
@@ -90,7 +105,7 @@ cat("Media post-scalado (deberia ser ~0):",
 dir.create("data", showWarnings = FALSE)
 colnames_train <- colnames(df %>% select(-risk_label))
 save(scaler, dummies, numericas, categoricas, niveles_categoricas,
-     colnames_train,
+     colnames_train, log_aplicado,
      file = "data/preprocesador.RData")
 cat("Preprocesador guardado en data/preprocesador.RData\n")
 cat("Features totales:", length(colnames_train), "\n\n")
