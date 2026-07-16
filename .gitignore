@@ -1,0 +1,23 @@
+# Datos grandes
+leadai_fraud_v2.csv
+matriz_correlacion_*.csv
+matriz_correlacion_*.png
+p_valores_correlacion_*.csv
+*_densidades.png
+*_tasa_fraude_*.png
+*_correlacion_*.png
+
+# Outputs generados
+data/X_*.csv
+data/y_*.csv
+data/test_original.csv
+data/*.RData
+data/*.png
+modelo/*.RData
+modelo/*.png
+
+# Otros
+session-ses_*.md
+test_pred.r
+_test_*.r
+_fraude_demo.R
